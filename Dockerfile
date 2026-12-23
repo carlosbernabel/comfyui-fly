@@ -40,14 +40,18 @@ RUN pip install \
 RUN pip install -r requirements.txt
 
 # ---- ComfyUI-Manager ----
-RUN git clone --depth 1 https://github.com/Comfy-Org/ComfyUI-Manager.git custom_nodes/ComfyUI-Manager \
-    && pip install -r custom_nodes/ComfyUI-Manager/requirements.txt
+#RUN git clone --depth 1 https://github.com/Comfy-Org/ComfyUI-Manager.git custom_nodes/ComfyUI-Manager \
+#    && pip install -r custom_nodes/ComfyUI-Manager/requirements.txt
 
 # ---- ComfyUI-ReActor ----
 RUN git clone --depth 1 https://github.com/Gourieff/ComfyUI-ReActor custom_nodes/comfyui-reactor \
     && pip install -r custom_nodes/comfyui-reactor/requirements.txt
+# Disable filter NSFW
 RUN sed -i '37a\ \ \ \ return False' custom_nodes/comfyui-reactor/scripts/reactor_sfw.py
 
+# ---- ComfyUI-ReActor ----
+RUN git clone --depth 1 https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git \
+    && pip install -r custom_nodes/comfyui-VideoHelperSuite/requirements.txt
 
 EXPOSE 8188
 

@@ -50,7 +50,7 @@ RUN git clone --depth 1 https://github.com/Gourieff/ComfyUI-ReActor custom_nodes
 RUN sed -i '37a\ \ \ \ return False' custom_nodes/comfyui-reactor/scripts/reactor_sfw.py
 
 # ---- ComfyUI-ReActor ----
-RUN git clone --depth 1 https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git \
+RUN git clone --depth 1 https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git custom_nodes/comfyui-VideoHelperSuite \
     && pip install -r custom_nodes/comfyui-VideoHelperSuite/requirements.txt
 
 EXPOSE 8188

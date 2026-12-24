@@ -44,7 +44,7 @@ RUN pip install -r requirements.txt
 #    && pip install -r custom_nodes/ComfyUI-Manager/requirements.txt
 
 # ---- ComfyUI-ReActor ----
-RUN git clone --depth 1 --branch v0.6.2 https://github.com/Gourieff/ComfyUI-ReActor custom_nodes/comfyui-reactor \
+RUN git clone --depth 1 --branch v0.7.1 https://github.com/Gourieff/ComfyUI-ReActor custom_nodes/comfyui-reactor \
     && pip install -r custom_nodes/comfyui-reactor/requirements.txt
 # Disable filter NSFW
 RUN sed -i '37a\ \ \ \ return False' custom_nodes/comfyui-reactor/scripts/reactor_sfw.py
